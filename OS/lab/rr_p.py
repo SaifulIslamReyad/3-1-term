@@ -79,7 +79,7 @@ for pid, start, dur in gantt_order:
     gnt.broken_barh(
         [(start, dur)],
         (1, 1),
-        facecolors="tab:green",
+        facecolors="tab:blue",
         edgecolors="black",
         linewidth=2,
     )

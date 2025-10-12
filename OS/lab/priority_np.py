@@ -10,21 +10,18 @@ for i in range(n):
     pr = int(input(f"Enter Priority of {pid} (lower number = higher priority): "))
     processes.append([pid, at, bt, pr])
 
-# Sort by arrival time first for tie-breaking
 processes.sort(key=lambda x: (x[1], x[3]))
 
 completed = [False] * n
-ct, tat, wt = [0]*n, [0]*n, [0]*n
+ct, tat, wt = [0]*n, [0]*n, [0]*n   
 start_times = [0]*n
 time = 0
 completed_count = 0
 
 gantt_order = []
 while completed_count < n:
-    # Find all arrived and not completed processes
     available = [(i, p) for i, p in enumerate(processes) if p[1] <= time and not completed[i]]
     if available:
-        # Select process with highest priority (lowest pr), break ties by arrival time
         idx, proc = min(available, key=lambda x: (x[1][3], x[1][1]))
         start_times[idx] = time
         time += proc[2]
@@ -33,7 +30,7 @@ while completed_count < n:
         completed_count += 1
         gantt_order.append((proc[0], start_times[idx], proc[2]))
     else:
-        time += 1  # CPU idle
+        time += 1
 
 for i in range(n):
     tat[i] = ct[i] - processes[i][1]
@@ -64,7 +61,7 @@ for pid, start, dur in gantt_order:
     gnt.broken_barh(
         [(start, dur)],
         (1, 1),
-        facecolors="tab:orange",
+        facecolors="tab:blue",
         edgecolors="black",
         linewidth=2,
     )
@@ -81,3 +78,5 @@ for pid, start, dur in gantt_order:
 
 plt.tight_layout()
 plt.show()
+
+
